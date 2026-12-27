@@ -90,8 +90,13 @@ def changed(case, tmp):
     if case == "feature":
         text = manifest.read_text()
         key = "codex-modloader = { path"
-        check(text.count(key) == 1, "缺生成项目的依赖")
-        manifest.write_text(text.replace(key, 'codex-modloader = { features = ["testing"], path'))
+        regular, section, dev = text.partition("[dev-dependencies]")
+        check(section and regular.count(key) == 1, "缺生成项目的普通依赖")
+        updated = regular.replace(key, 'codex-modloader = { features = ["testing"], path') + section + dev
+        expected = tomllib.loads(text)
+        expected["dependencies"]["codex-modloader"]["features"] = ["testing"]
+        check(tomllib.loads(updated) == expected, "只允许更改普通依赖的 feature")
+        manifest.write_text(updated)
     subprocess.run(["cargo", "generate-lockfile", "--offline"], cwd=project, env=child, check=True)
     check(digest(lock) == reference["lock"], "未改动的锁文件与种子不同")
     if case == "lock":
