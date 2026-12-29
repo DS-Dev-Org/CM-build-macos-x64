@@ -1,7 +1,7 @@
 name: M1-16 独立冷验收 macOS x64 运行包与符号
 on:
   push:
-    branches: [validation/m1-16-package-macos-x64]
+    branches: [validation/m1-16-dsym-cold-macos-x64]
 permissions:
   contents: read
 cache-mode: none
@@ -15,13 +15,13 @@ jobs:
         shell: bash
         working-directory: cm
     env:
-      CM_SOURCE: 822155fec928a2d16d69713205c76fd7eaa04758
+      CM_SOURCE: 0c2c5e6ad7a6f492bf638477a9f9fbf912d9c4e0
       CM_TEST_COLD: 'true'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: DS-Dev-Org/CM
-          ref: 822155fec928a2d16d69713205c76fd7eaa04758
+          ref: 0c2c5e6ad7a6f492bf638477a9f9fbf912d9c4e0
           path: cm
           persist-credentials: false
       - name: 核对候选和原生并行度
