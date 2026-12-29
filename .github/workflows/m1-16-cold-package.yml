@@ -1,7 +1,7 @@
 name: M1-16 独立冷验收 macOS x64 运行包与符号
 on:
   push:
-    branches: [validation/m1-16-dsym-cold-macos-x64]
+    branches: [validation/m1-16-x64-copy-cold]
 permissions:
   contents: read
 cache-mode: none
@@ -15,13 +15,13 @@ jobs:
         shell: bash
         working-directory: cm
     env:
-      CM_SOURCE: 0c2c5e6ad7a6f492bf638477a9f9fbf912d9c4e0
+      CM_SOURCE: fe0da1e8b1fa5cec3b448205e61fe56ffa514a60
       CM_TEST_COLD: 'true'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: DS-Dev-Org/CM
-          ref: 0c2c5e6ad7a6f492bf638477a9f9fbf912d9c4e0
+          ref: fe0da1e8b1fa5cec3b448205e61fe56ffa514a60
           path: cm
           persist-credentials: false
       - name: 核对候选和原生并行度
@@ -65,6 +65,7 @@ jobs:
           assert platform["host"] == "aarch64-apple-darwin" and platform["execution"] == "rosetta2"
           assert t["identity"].endswith(":x86_64") and a["host_link"]["link"]["dsym"]
           delivery = a["delivery"]
+          assert 0 < delivery["version_us"] <= delivery["duration_us"]
           assert env["CM_TEST_COLD"] == "true" and "CM_PLAN" not in env
           assert set(a["suites"]) == {"cli", "extensions", "resume", "tools", "budget", "translation"}
           assert all(s["status"] == "passed" and s["action"] == "executed" for s in a["suites"].values())
