@@ -1,0 +1,82 @@
+name: M1-18 macos-x64 跨进程钥匙串与握手阶段
+on:
+  push:
+    branches: [validation/m1-18-six-platforms]
+    paths: [.github/workflows/m118-keychain-stages.yml]
+permissions:
+  contents: read
+  actions: read
+cache-mode: none
+jobs:
+  trace:
+    if: github.repository == 'DS-Dev-Org/CM-build-macos-x64'
+    runs-on: macos-26
+    timeout-minutes: 55
+    defaults:
+      run:
+        shell: bash
+    env:
+      CM_TARGET: x86_64-apple-darwin
+      CM_PROGRAM_SOURCE: 8dea85aec409e5b3a970423788f8119b69b3759b
+      CM_INPUTS: '{"cm-macos-x64.tar.gz":"533f4ea15cdb39ce11f86ac51b462a3dab1207f21d06f418bb3f4d34034e7680","release.json":"950bd9daa7061fa8de82ef50729f96bb4fe62da1e8635fd749f316398f71d36b","fixtures.tar.gz":"dd635d30eff6e173e54083e475166ef0d5c5b792f2392ecce2165a7bd464041f"}'
+      CARGO_NET_GIT_FETCH_WITH_CLI: 'true'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: DS-Dev-Org/CM
+          ref: 8c24d935cf73aadc2256a9394b4b29172927cab3
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: '18341965542'
+          run-id: '52992154014'
+          github-token: ${{ github.token }}
+          digest-mismatch: error
+          merge-multiple: true
+          path: incoming
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: '18341538178'
+          run-id: '52992154014'
+          github-token: ${{ github.token }}
+          digest-mismatch: error
+          merge-multiple: true
+          path: incoming
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          artifact-ids: '18316332219'
+          run-id: '52932627303'
+          github-token: ${{ github.token }}
+          digest-mismatch: error
+          merge-multiple: true
+          path: incoming
+      - name: 核对构建来源与进程内对照
+        run: |
+          test "$(git rev-parse HEAD)" = "8c24d935cf73aadc2256a9394b4b29172927cab3"
+          sh xtask/src/ci/jobs.sh
+          rustup set default-host aarch64-apple-darwin
+          rustup toolchain install 1.95.0 --profile minimal --target "$CM_TARGET"
+          test "$(uname -m)" = arm64
+          if [[ "$CM_TARGET" == x86_64-apple-darwin ]]; then
+            test "$(arch -x86_64 /usr/sbin/sysctl -in sysctl.proc_translated)" = 1
+          fi
+      - name: 核验同一程序的临时读写与删除
+        run: |
+          cargo test --locked -p cm-runtime --target "$CM_TARGET" --lib --features shared-host -- keychain_roundtrip_and_delete | tee control.log
+          grep -F "keychain_roundtrip_and_delete ... ok" control.log
+      - name: 仅在测试副本编译带阶段标记的工作进程
+        run: |
+          python3 -I -B xtask/src/ci/diagnose_keychain.py instrument
+          cargo build --locked -p cm-runtime --features shared-host --bin cm-mod-host --release --target "$CM_TARGET"
+          test "$(lipo -archs "target/$CM_TARGET/release/cm-mod-host")" = "x86_64"
+      - name: 原主程序对照写入前、写入后和清除后
+        run: python3 -X utf8 -I -B -u xtask/src/ci/diagnose_keychain.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: stages-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 6
+          path: |
+            stages.json
