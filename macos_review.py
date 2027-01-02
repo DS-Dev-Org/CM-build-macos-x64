@@ -26,7 +26,11 @@ WORKER = "d57655babc587569f29aa30753e77d5f67fc5b3c"
 REPO = "DS-Dev-Org/CM-build-macos-x64"
 URL = f"repos/{REPO}/actions"
 PAIRS = [
-    [[{"id":53166337694,"created_at":"2027-01-01T16:31:04Z","jobs":[[164638126216,"2027-01-01T16:31:07Z","2027-01-01T16:31:34Z"],[164638317827,"2027-01-01T16:31:36Z","2027-01-01T16:32:10Z"]],"dispatch":[18412218945,"sha256:22a2e74c52a2a009ea11aaf31c16b8d3b3820f08ce3656ff365b95781a2f7055"],"worker_attempt":1},53166469284],[{"id":53166337644,"created_at":"2027-01-01T16:31:04Z","jobs":[[164638129987,"2027-01-01T16:31:07Z","2027-01-01T16:31:40Z"],[164638355543,"2027-01-01T16:31:42Z","2027-01-01T16:32:21Z"]],"dispatch":[18412492708,"sha256:01fc5cb5a5089fa78507cff62efed44e6f4433ee2a67e4ad9ba5791e4288a5ad"],"worker_attempt":1},53166490838]],
+    [[{"id":53183661924,"created_at":"2027-01-01T18:53:13Z","jobs":[[164692879371,"2027-01-01T18:53:16Z","2027-01-01T18:53:49Z"],[164693090197,"2027-01-01T18:53:50Z","2027-01-01T18:54:23Z"]],"dispatch":[18418633732,"sha256:21b64f65f12c3a8574ac3f9a6f1d09d4865fed198cd41043402ae93e457a1a03"],"worker_attempt":1},53183791259],[{"id":53183662019,"created_at":"2027-01-01T18:53:13Z","jobs":[[164692879335,"2027-01-01T18:53:16Z","2027-01-01T18:53:46Z"],[164693075973,"2027-01-01T18:53:48Z","2027-01-01T18:54:22Z"]],"dispatch":[18419625581,"sha256:8645e6f1941c2f87dd0265a4cd6dbc53b5d2585b055c2d771c0fddfec19de670"],"worker_attempt":3},53183790376]],
+    [[{"id":53183689722,"created_at":"2027-01-01T18:53:27Z","jobs":[[164692972134,"2027-01-01T18:53:31Z","2027-01-01T18:53:56Z"],[164693135438,"2027-01-01T18:53:58Z","2027-01-01T18:54:30Z"]],"dispatch":[18419132210,"sha256:f8fb21b007a8866d5f5be1e7d3e13a5046ba3e6318cec36dc415c751f006668e"],"worker_attempt":2},53183805710],[{"id":53183706073,"created_at":"2027-01-01T18:53:36Z","jobs":[[164693019655,"2027-01-01T18:53:39Z","2027-01-01T18:54:08Z"],[164693206617,"2027-01-01T18:54:09Z","2027-01-01T18:54:39Z"]],"dispatch":[18419516280,"sha256:36d682853f15a38842a1f23ea19fcc1e6b92ac78f4a65204ef042df70ee612de"],"worker_attempt":1},53183824692]],
+    [[{"id":53200797392,"created_at":"2027-01-01T21:15:36Z","jobs":[[164747261408,"2027-01-01T21:15:40Z","2027-01-01T21:16:15Z"],[164747502107,"2027-01-01T21:16:17Z","2027-01-01T21:16:51Z"]],"dispatch":[18426245774,"sha256:bb78dedeb72e001766872d7ea3d44b89129426e1444c14bd74d2367e2be8fb0b"],"worker_attempt":1},53200940123],[{"id":53200797667,"created_at":"2027-01-01T21:15:36Z","jobs":[[164747261021,"2027-01-01T21:15:40Z","2027-01-01T21:16:15Z"],[164747499106,"2027-01-01T21:16:28Z","2027-01-01T21:17:05Z"]],"dispatch":[18426395584,"sha256:8dd4e36d228d92c0bf671dd0bf83f3277a00f626a0ca99cc419877f0e4fb6c3f"],"worker_attempt":2},53200963779]],
+    [[{"id":53214220377,"created_at":"2027-01-01T23:09:53Z","jobs":[[164789832815,"2027-01-01T23:09:57Z","2027-01-01T23:10:28Z"],[164790049278,"2027-01-01T23:10:30Z","2027-01-01T23:11:04Z"]],"dispatch":[18430827516,"sha256:6645909152919ad00a686e8bdf59ebaa8403445154c8de0f4ec3939fa211a02f"],"worker_attempt":2},53214357307],[{"id":53214201933,"created_at":"2027-01-01T23:09:44Z","jobs":[[164789774838,"2027-01-01T23:09:47Z","2027-01-01T23:10:18Z"],[164789982046,"2027-01-01T23:10:20Z","2027-01-01T23:10:57Z"]],"dispatch":[18431501966,"sha256:994482d3734cca568fc8854a93ef2ae2652c21c513da94dbe19e1c699aa0ed55"],"worker_attempt":1},53214345098]],
+    [[{"id":53223502816,"created_at":"2027-01-02T00:32:59Z","jobs":[[164819553645,"2027-01-02T00:33:05Z","2027-01-02T00:33:32Z"],[164819722429,"2027-01-02T00:33:34Z","2027-01-02T00:34:05Z"]],"dispatch":[18434148389,"sha256:acd3a524c83be1ca5d805f6abe5bacf7a4651c7cedcf57c002566896a356199c"],"worker_attempt":1},53223614936],[{"id":53223494104,"created_at":"2027-01-02T00:32:54Z","jobs":[[164819524208,"2027-01-02T00:33:00Z","2027-01-02T00:33:35Z"],[164819737557,"2027-01-02T00:33:37Z","2027-01-02T00:34:18Z"]],"dispatch":[18434544731,"sha256:ccd4add09ccd49eee8045ee9be868ea3e69f283c3e4a6b940ad9b0e5289b7343"],"worker_attempt":1},53223638508]],
 ]
 
 
@@ -86,6 +90,7 @@ def check_run(run_id, controller, sha):
             and run["head_branch"] == "ci-test" and run["path"] == ".github/workflows/build.yml"
             and run["conclusion"] == "success", "运行归属")
     jobs = api(path + f"/attempts/{run['run_attempt']}/jobs")["jobs"]
+    unassigned = []
     for n in range(1, run["run_attempt"]):
         previous = api(path + f"/attempts/{n}/jobs")["jobs"]
         failed, = [j for j in previous if j["name"] == "verify"]
@@ -93,6 +98,13 @@ def check_run(run_id, controller, sha):
                 and not failed["steps"] and failed["conclusion"] in ("failure", "cancelled")
                 and all(j["name"] == "verify" or j["conclusion"] == "skipped" for j in previous),
                 "只继承未分配运行器的前次尝试")
+        attempt = api(path + f"/attempts/{n}")
+        require(attempt["id"] == run_id and attempt["head_sha"] == WORKER and attempt["run_attempt"] == n
+                and attempt["conclusion"] == "failure" and failed["head_sha"] == WORKER, "历史尝试归属")
+        times = job_times(dict(attempt, queued_at=attempt["created_at"]), [failed])["jobs"][0]
+        require(times["runner"] is None and times["queue"] >= 0 and times["gaps"] == ["unassigned"],
+                "缺运行器尝试")
+        unassigned.append(dict(attempt=n, job=failed["id"], ready=times["ready"], end=times["end"]))
     job, = [j for j in jobs if j["conclusion"] != "skipped"]
     require(job["name"] == "verify" and job["conclusion"] == "success" and job["labels"] == ["macos-26"]
             and job["head_sha"] == WORKER and all(j["name"] in ("verify", "native-smoke") for j in jobs), "作业")
@@ -142,7 +154,11 @@ def check_run(run_id, controller, sha):
     selection = {(k,n):status for k,n,status in test["selection"]}
     parsed = stored_value(parse(test["junit"].encode(), selection, False))
     require(all(test[k] == v for k,v in parsed.items()) and len(selection) == len(test["selection"]), "JUnit 原件")
-    step_data = job_times(dict(run, queued_at=run["created_at"]), [job])
+    last = api(path + f"/attempts/{run['run_attempt']}") if unassigned else run
+    require(last["id"] == run_id and last["head_sha"] == WORKER and last["conclusion"] == "success"
+            and last["run_attempt"] == job["run_attempt"] == run["run_attempt"], "最终尝试归属")
+    step_data = job_times(dict(last, queued_at=last["created_at"]), [job])
+    step_data["unassigned"] = unassigned
     row = document(raw, "worker", job["steps"])
     hosts = row["observations"]["host"]
     (a,b), = hosts["intervals_us"]
@@ -230,7 +246,11 @@ def sample(item, sha):
     worker = timing["jobs"][0]
     trigger = timestamp(controller["created_at"])
     end = worker["end"]
-    waits = [(worker["ready"], worker["start"])]
+    # 分开计算托管排队和两次尝试之间的等待。
+    attempts = timing["unassigned"]
+    waits = [(r["ready"], r["end"]) for r in attempts] + [(worker["ready"], worker["start"])]
+    require(all(a[1] <= b[0] for a,b in zip(waits, waits[1:])), "尝试次序")
+    retry_wait = sum(b[0] - a[1] for a,b in zip(waits, waits[1:]))
     ready = trigger
     cost = worker["runner"]
     for ident, start, finish in controller["jobs"]:
@@ -239,8 +259,9 @@ def sample(item, sha):
         cost += finish - start
         waits.append((ready, start))
         ready = finish
-    require(trigger <= worker["ready"] <= ready, "派发时间")
-    details = dict(controller=controller, worker=worker, artifact=receipts, phase=row["service"],
+    require(trigger <= waits[0][0] <= ready, "派发时间")
+    details = dict(controller=controller, worker=worker, artifact=receipts,
+                   unassigned=attempts, retry_wait_s=retry_wait, phase=row["service"],
                    host=full["host"], rust=full["rust"], resources=row["resources"],
                    fixture=test["trace"]["fixture"], slots=slots, junit=test["sha256"], uuid=test["uuid"],
                    requests=row["compilation"]["workspace"], compiles=raw["compile_counts"],
